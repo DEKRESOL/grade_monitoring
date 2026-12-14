@@ -1,0 +1,54 @@
+{
+  "gradebook": {
+    "__type__": "Gradebook",
+    "students": [
+      {
+        "__type__": "Student",
+        "full_name": "Иванов Иван",
+        "email": "ivanov@edu.ru",
+        "student_id": "ЗК-101",
+        "group": "ИВТ-21",
+        "grades": {
+          "Матан": [
+            4,
+            5
+          ],
+          "Питон": [
+            5,
+            5
+          ]
+        }
+      },
+      {
+        "__type__": "Student",
+        "full_name": "Петрова Анна",
+        "email": "petrova@edu.ru",
+        "student_id": "ЗК-102",
+        "group": "ИВТ-21",
+        "grades": {
+          "Матан": [
+            2,
+            3,
+            3
+          ],
+          "Питон": [
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "teachers": [
+    {
+      "__type__": "Teacher",
+      "full_name": "Смирнов А.В.",
+      "email": "smirnov@edu.ru",
+      "department": "Высшей математики",
+      "subjects": [
+        "Матан",
+        "Диффуры"
+      ]
+    }
+  ]
+}

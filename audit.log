@@ -1,0 +1,33 @@
+[2026-12-15 00:31:41] add_grade(<analytics.Gradebook object at 0x000002C01B441D30>, 'ЗК-102', 'Матан', 3) -> SUCCESS: 2.6
+[2026-12-15 00:31:41] add_grade(<analytics.Gradebook object at 0x000002C01B441D30>, 'ЗК-102', 'Матан', 10) -> ERROR (InvalidGradeError): Некорректная оценка 10 по предмету 'Матан'. Ожидается целое число от 1 до 5.
+[2026-12-15 00:31:41] add_grade(<analytics.Gradebook object at 0x000002C01B441D30>, 'ЗК-999', 'Питон', 5) -> ERROR (StudentNotFoundError): Студент с ID 'ЗК-999' не найден.
+[2026-12-15 00:31:41] remove_student(<analytics.Gradebook object at 0x000002C01B441D30>, 'ЗК-102') -> SUCCESS: Student(full_name='Петрова Анна', email='petrova@edu.ru', student_id='ЗК-102', group='ИВТ-21')
+[2026-12-15 00:43:16] add_grade(<analytics.Gradebook object at 0x000002A6BF2EE660>, 'ЗК-102', 'Матан', 3) -> SUCCESS: 2.6
+[2026-12-15 00:43:16] add_grade(<analytics.Gradebook object at 0x000002A6BF2EE660>, 'ЗК-102', 'Матан', 6) -> ERROR (InvalidGradeError): Некорректная оценка 6 по предмету 'Матан'. Ожидается целое число от 1 до 5.
+[2026-12-15 01:10:40] add_grade(<services.manager.UniversityManager object at 0x000002C426235E80>, '100', 'матан', 4) -> SUCCESS: 4.0
+[2026-12-15 01:11:25] remove_student(<services.manager.UniversityManager object at 0x000002C426235E80>, '100') -> SUCCESS: Student(full_name='Хозяшев Андрей Семенович', email='askhozyashev@edu.tversu.net', student_id='100', group='М-21', grades={'матан': [4]})
+[2026-12-15 01:19:37] add_grade(<services.manager.UniversityManager object at 0x000002C426235E80>, '1', 'ОП', 4) -> SUCCESS: 4.0
+[2026-12-15 01:20:12] add_grade(<services.manager.UniversityManager object at 0x000002C426235E80>, '1', 'ОП', 5) -> SUCCESS: 4.5
+[2026-12-15 01:20:25] add_grade(<services.manager.UniversityManager object at 0x000002C426235E80>, '2', 'ОП', 2) -> SUCCESS: 2.0
+[2026-12-15 01:20:34] add_grade(<services.manager.UniversityManager object at 0x000002C426235E80>, '3', 'ОП', 5) -> SUCCESS: 5.0
+[2026-12-15 01:21:32] remove_student(<services.manager.UniversityManager object at 0x000002C426235E80>, '4') -> ERROR (StudentNotFoundError): Невозможно удалить: студент с ID '4' не найден.
+[2026-12-15 01:22:17] add_grade(<services.manager.UniversityManager object at 0x0000021C9FB2D090>, 'ЗК-101', 'Питон', 0) -> ERROR (InvalidGradeError): Некорректная оценка 0. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:22:17] add_grade(<services.manager.UniversityManager object at 0x0000021C9FB2D090>, 'ЗК-101', 'Питон', 10) -> ERROR (InvalidGradeError): Некорректная оценка 10. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:22:17] add_grade(<services.manager.UniversityManager object at 0x0000021C9FB2D090>, 'ЗК-101', 'Питон', -1) -> ERROR (InvalidGradeError): Некорректная оценка -1. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:22:17] add_grade(<services.manager.UniversityManager object at 0x0000021C9FB2D090>, 'ЗК-101', 'Питон', 6) -> ERROR (InvalidGradeError): Некорректная оценка 6. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:25:58] add_grade(<services.manager.UniversityManager object at 0x000002206724D090>, 'ЗК-101', 'Питон', 0) -> ERROR (InvalidGradeError): Некорректная оценка 0. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:25:58] add_grade(<services.manager.UniversityManager object at 0x000002206724D090>, 'ЗК-101', 'Питон', 10) -> ERROR (InvalidGradeError): Некорректная оценка 10. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:25:58] add_grade(<services.manager.UniversityManager object at 0x000002206724D090>, 'ЗК-101', 'Питон', -1) -> ERROR (InvalidGradeError): Некорректная оценка -1. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:25:58] add_grade(<services.manager.UniversityManager object at 0x000002206724D090>, 'ЗК-101', 'Питон', 6) -> ERROR (InvalidGradeError): Некорректная оценка 6. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:26:58] add_grade(<services.manager.UniversityManager object at 0x000002A3CCBBD1D0>, 'ЗК-101', 'Питон', 0) -> ERROR (InvalidGradeError): Некорректная оценка 0. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:26:58] add_grade(<services.manager.UniversityManager object at 0x000002A3CCBBD1D0>, 'ЗК-101', 'Питон', 10) -> ERROR (InvalidGradeError): Некорректная оценка 10. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:26:58] add_grade(<services.manager.UniversityManager object at 0x000002A3CCBBD1D0>, 'ЗК-101', 'Питон', -1) -> ERROR (InvalidGradeError): Некорректная оценка -1. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:26:58] add_grade(<services.manager.UniversityManager object at 0x000002A3CCBBD1D0>, 'ЗК-101', 'Питон', 6) -> ERROR (InvalidGradeError): Некорректная оценка 6. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:27:59] add_grade(<services.manager.UniversityManager object at 0x000001D2A708D1D0>, 'ЗК-101', 'Питон', 0) -> ERROR (InvalidGradeError): Некорректная оценка 0. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:27:59] add_grade(<services.manager.UniversityManager object at 0x000001D2A708D1D0>, 'ЗК-101', 'Питон', 10) -> ERROR (InvalidGradeError): Некорректная оценка 10. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:27:59] add_grade(<services.manager.UniversityManager object at 0x000001D2A708D1D0>, 'ЗК-101', 'Питон', -1) -> ERROR (InvalidGradeError): Некорректная оценка -1. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:27:59] add_grade(<services.manager.UniversityManager object at 0x000001D2A708D1D0>, 'ЗК-101', 'Питон', 6) -> ERROR (InvalidGradeError): Некорректная оценка 6. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:29:07] add_grade(<services.manager.UniversityManager object at 0x0000023EC038C550>, 'ЗК-101', 'Питон', 0) -> ERROR (InvalidGradeError): Некорректная оценка 0. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:29:07] add_grade(<services.manager.UniversityManager object at 0x0000023EC038C550>, 'ЗК-101', 'Питон', 10) -> ERROR (InvalidGradeError): Некорректная оценка 10. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:29:07] add_grade(<services.manager.UniversityManager object at 0x0000023EC038C550>, 'ЗК-101', 'Питон', -1) -> ERROR (InvalidGradeError): Некорректная оценка -1. Допустимы целые числа от 1 до 5.
+[2026-12-15 01:29:07] add_grade(<services.manager.UniversityManager object at 0x0000023EC038C550>, 'ЗК-101', 'Питон', 6) -> ERROR (InvalidGradeError): Некорректная оценка 6. Допустимы целые числа от 1 до 5.

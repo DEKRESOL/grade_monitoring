@@ -1,0 +1,54 @@
+{
+  "__type__": "UniversityManager",
+  "students": [
+    {
+      "__type__": "Student",
+      "full_name": "Андреев Даниил Владимирович",
+      "email": "dekma@mail.ru",
+      "student_id": "1",
+      "group": "М-21",
+      "grades": {
+        "ОП": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "__type__": "Student",
+      "full_name": "Баянова Мария Михайловна",
+      "email": "masha1926@gmail.com",
+      "student_id": "2",
+      "group": "М-21",
+      "grades": {
+        "ОП": [
+          2
+        ]
+      }
+    },
+    {
+      "__type__": "Student",
+      "full_name": "Беляков Кирилл Вадимович",
+      "email": "belkir@yandex.kz",
+      "student_id": "3",
+      "group": "М-21",
+      "grades": {
+        "ОП": [
+          5
+        ]
+      }
+    }
+  ],
+  "teachers": [
+    {
+      "__type__": "Teacher",
+      "full_name": "Цветков Антон Ильич",
+      "email": "ruki.iz.popy13@gmail.com",
+      "department": "Заместитель Декана",
+      "subjects": [
+        "Основы программирования",
+        "Межкультурная коммуникация"
+      ]
+    }
+  ]
+}
