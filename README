@@ -17,11 +17,3 @@
 
 Запуск юнит-тестов:
 `python -m unittest discover -s tests -v`
-
-## Проверка стиля кода (PEP 8)
-
-Проверка через `ruff`:
-`ruff check .`
-
-Проверка через `flake8`:
-`flake8`

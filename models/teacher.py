@@ -25,7 +25,8 @@ class Teacher(Person):
 
     def __str__(self) -> str:
         subjects_str = ", ".join(self.subjects) if self.subjects else "нет дисциплин"
-        return f"{super().__str__()} | Кафедра: {self.department} | Дисциплины: {subjects_str}"
+        return (f"{super().__str__()} | Кафедра: {self.department} | Дисциплины: "
+                f"{subjects_str}")
 
     def __repr__(self) -> str:
         return (

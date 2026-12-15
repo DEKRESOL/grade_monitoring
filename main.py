@@ -1,6 +1,5 @@
 from models.student import Student
 from models.teacher import Teacher
-from services.manager import UniversityManager
 from services.storage import DEFAULT_DATA_FILE, load_data, save_data
 from utils.exceptions import UniversityError
 

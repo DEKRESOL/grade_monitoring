@@ -10,7 +10,8 @@ DEFAULT_DATA_FILE = Path("data.json")
 
 
 class UniversityEncoder(json.JSONEncoder):
-    """Сериализует объекты Student, Teacher и UniversityManager в словари с '__type__'."""
+    """Сериализует объекты Student, Teacher и UniversityManager в словари с
+    '__type__'."""
 
     def default(self, obj: Any) -> Any:
         if isinstance(obj, Student):
@@ -65,14 +66,20 @@ def university_decoder(dct: Dict[str, Any]) -> Any:
     return dct
 
 
-def save_data(manager: UniversityManager, file_path: Path | str = DEFAULT_DATA_FILE) -> None:
+def save_data(
+    manager: UniversityManager,
+    file_path: Path | str = DEFAULT_DATA_FILE,
+) -> None:
     """Сохраняет состояние UniversityManager в JSON-файл."""
     path = Path(file_path)
     with path.open("w", encoding="utf-8") as file:
         json.dump(manager, file, cls=UniversityEncoder, ensure_ascii=False, indent=2)
 
 
-def load_data(file_path: Path | str = DEFAULT_DATA_FILE) -> Tuple[UniversityManager, bool]:
+def load_data(file_path: Path | str = DEFAULT_DATA_FILE) -> Tuple[
+    UniversityManager,
+    bool,
+]:
     """
     Загружает состояние из JSON-файла, если он существует.
     Возвращает кортеж (менеджер, был_ли_найден_файл).

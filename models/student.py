@@ -24,7 +24,8 @@ class Student(Person):
         self.student_id: str = student_id.strip()
         self.group: str = group.strip()
         self.grades: Dict[str, List[int]] = (
-            {subj: list(vals) for subj, vals in grades.items()} if grades is not None else {}
+            {subj: list(vals) for subj, vals in
+                grades.items()} if grades is not None else {}
         )
 
     def get_role(self) -> str:
@@ -34,9 +35,11 @@ class Student(Person):
         """Добавляет оценку по предмету с проверкой диапазона 1–5."""
         if not isinstance(subject, str) or not subject.strip():
             raise ValueError("Название предмета не может быть пустым.")
-        if isinstance(grade, bool) or not isinstance(grade, int) or not (1 <= grade <= 5):
+        if isinstance(grade, bool) or not isinstance(grade, int) or not (
+                1 <= grade <= 5):
             raise InvalidGradeError(
-                f"Некорректная оценка {grade!r} по предмету '{subject}'. Ожидается целое число от 1 до 5."
+                f"Некорректная оценка {grade!r} по предмету '{subject}'. Ожидается "
+                f"целое число от 1 до 5.",
             )
         clean_subject = subject.strip()
         self.grades.setdefault(clean_subject, []).append(grade)
@@ -44,7 +47,8 @@ class Student(Person):
     @property
     def average_grade(self) -> float:
         """Возвращает средний балл студента по всем предметам."""
-        all_grades = [grade for subj_grades in self.grades.values() for grade in subj_grades]
+        all_grades = [grade for subj_grades in self.grades.values() for grade in
+            subj_grades]
         if not all_grades:
             return 0.0
         return sum(all_grades) / len(all_grades)
@@ -58,7 +62,8 @@ class Student(Person):
     def __repr__(self) -> str:
         return (
             f"Student(full_name={self.full_name!r}, email={self.email!r}, "
-            f"student_id={self.student_id!r}, group={self.group!r}, grades={self.grades!r})"
+            f"student_id={self.student_id!r}, group={self.group!r}, grades="
+            f"{self.grades!r})"
         )
 
     def __eq__(self, other: object) -> bool:

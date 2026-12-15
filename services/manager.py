@@ -15,7 +15,7 @@ def _validate_grade(grade: int) -> int:
     """Проверяет, что оценка — целое число от 1 до 5 (не bool)."""
     if isinstance(grade, bool) or not isinstance(grade, int) or not (1 <= grade <= 5):
         raise InvalidGradeError(
-            f"Некорректная оценка {grade!r}. Допустимы целые числа от 1 до 5."
+            f"Некорректная оценка {grade!r}. Допустимы целые числа от 1 до 5.",
         )
     return grade
 
@@ -49,7 +49,7 @@ class UniversityManager:
         """Добавляет студента в словарь по номеру зачётной книжки."""
         if student.student_id in self.students:
             raise DuplicateIdError(
-                f"Студент с ID '{student.student_id}' уже зарегистрирован."
+                f"Студент с ID '{student.student_id}' уже зарегистрирован.",
             )
         self.students[student.student_id] = student
 
@@ -65,7 +65,7 @@ class UniversityManager:
         key = teacher.email.lower()
         if key in self.teachers:
             raise DuplicateIdError(
-                f"Преподаватель с email '{teacher.email}' уже добавлен."
+                f"Преподаватель с email '{teacher.email}' уже добавлен.",
             )
         self.teachers[key] = teacher
 
@@ -83,7 +83,7 @@ class UniversityManager:
 
     @log_action()
     def update_grade(
-        self, student_id: str, subject: str, index: int, new_grade: int
+        self, student_id: str, subject: str, index: int, new_grade: int,
     ) -> float:
         """Изменяет оценку по индексу в списке оценок предмета и логирует операцию."""
         _validate_grade(new_grade)
@@ -91,7 +91,8 @@ class UniversityManager:
         clean_subject = subject.strip()
         if clean_subject not in student.grades:
             raise ValueError(
-                f"У студента '{student.full_name}' нет оценок по предмету '{clean_subject}'."
+                f"У студента '{student.full_name}' нет оценок по предмету '"
+                f"{clean_subject}'.",
             )
         subj_grades = student.grades[clean_subject]
         if not (0 <= index < len(subj_grades)):
@@ -104,7 +105,7 @@ class UniversityManager:
         """Удаляет студента по ID и логирует операцию."""
         if student_id not in self.students:
             raise StudentNotFoundError(
-                f"Невозможно удалить: студент с ID '{student_id}' не найден."
+                f"Невозможно удалить: студент с ID '{student_id}' не найден.",
             )
         return self.students.pop(student_id)
 
@@ -141,7 +142,9 @@ class UniversityManager:
                 continue
 
             median_val = round(statistics.median(all_grades), 2)
-            stdev_val = round(statistics.stdev(all_grades), 2) if len(all_grades) > 1 else 0.0
+            stdev_val = (
+                round(statistics.stdev(all_grades), 2) if len(all_grades) > 1 else 0.0
+            )
 
             subject_avgs = {
                 subj: sum(vals) / len(vals)

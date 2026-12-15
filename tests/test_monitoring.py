@@ -50,7 +50,7 @@ class TestUniversityMonitoring(unittest.TestCase):
 
         with self.assertRaises(DuplicateIdError):
             manager.add_student(
-                Student("Дубль", "dubl@edu.ru", "ЗК-101", "ИВТ-21")
+                Student("Дубль", "dubl@edu.ru", "ЗК-101", "ИВТ-21"),
             )
 
         with self.assertRaises(StudentNotFoundError):
@@ -59,7 +59,10 @@ class TestUniversityMonitoring(unittest.TestCase):
         # При пороге 3.0 студент с баллом ровно 3.0 не ниже порога;
         # при пороге 3.5 в зоне риска окажется s_low (3.0)
         self.assertEqual(list(manager.iter_at_risk_students(threshold=3.0)), [])
-        self.assertEqual(list(manager.iter_at_risk_students(threshold=3.5)), [self.s_low])
+        self.assertEqual(
+            list(manager.iter_at_risk_students(threshold=3.5)),
+            [self.s_low],
+        )
 
     def test_group_analytics(self) -> None:
         manager = UniversityManager([self.s_high, self.s_low])
